@@ -1,0 +1,14 @@
+.video-tools/
+.venv/
+__pycache__/
+sources/
+.env*
+*cookies*
+*.mp4
+*.mkv
+*.webm
+*.wav
+*.part
+*.vtt
+*.srt
+!assets/example.srt

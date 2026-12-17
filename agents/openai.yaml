@@ -1,0 +1,4 @@
+interface:
+  display_name: "YouTube 下载、剪辑与双语字幕"
+  short_description: "按需下载 YouTube 视频、精剪本地片段、翻译字幕或烧录双语视频"
+  default_prompt: "使用 $youtube-clip-subtitles 只完成我指定的下载、剪辑或字幕任务，复用已有素材。"
