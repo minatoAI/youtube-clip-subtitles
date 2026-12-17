@@ -40,7 +40,8 @@ WrapStyle: 2
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: CN,Microsoft YaHei,44,&H00FFFFFF,&H00FFFFFF,&H00101014,&H80000000,-1,0,0,0,100,100,0,0,1,3,1,2,10,10,55,1
-Style: EN,Arial,32,&H00A4E7FF,&H00FFFFFF,&H00101014,&H80000000,-1,0,0,0,100,100,0,0,1,2.5,1,2,10,10,20,1
+Style: Original,Arial,32,&H00A4E7FF,&H00FFFFFF,&H00101014,&H80000000,-1,0,0,0,100,100,0,0,1,2.5,1,2,10,10,20,1
+Style: JA,Yu Gothic,36,&H00A4E7FF,&H00FFFFFF,&H00101014,&H80000000,-1,0,0,0,100,100,0,0,1,2.5,1,2,10,10,20,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
@@ -55,12 +56,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     rows=[head]
     last=0
     for block in re.split(r'\n\s*\n',Path(srt).read_text(encoding='utf-8-sig').strip()):
-        index,times,cn,en=block.splitlines()
+        index,times,cn,original=block.splitlines()
         x,y=map(stamp,times.split('-->'))
         if x<last or y-x<10 or (duration is not None and y>round(duration*1000)+1):
             raise ValueError('Invalid or overlapping cue '+index)
         last=y
-        for layer,style,line in [(1,'CN',cn),(0,'EN',en)]:
+        source_style = 'JA' if re.search(r'[ぁ-ヿｦ-ﾟ]', original) else 'Original'
+        for layer,style,line in [(1,'CN',cn),(0,source_style,original)]:
             if not line.strip() or re.search(r'[{}\\]',line): raise ValueError('Use plain text at '+index)
             if len(line)>(25 if layer else 57): print('Check width:',index,line)
             rows.append(f'Dialogue: {layer},{fmt(x)},{fmt(y)},{style},,0,0,0,,{line}\n')

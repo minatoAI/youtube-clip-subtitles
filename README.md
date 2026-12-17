@@ -2,6 +2,8 @@
 
 给 AI Agent 用的视频处理 Skill。可以从链接、本地视频或一份 SRT 开始。Agent 负责选段、听写、翻译和校对，脚本调用 yt-dlp 与 FFmpeg 下载、剪辑和烧录。只翻译字幕时无需运行脚本。
 
+默认上行中文，下行随原声逐句切换。例如日语主播配中日字幕，英语游戏角色配中英字幕。
+
 ![合成视频下缘的字幕实拍，中文在上，英文在下](assets/preview.png)
 
 ## 试着这样说
@@ -24,7 +26,7 @@ git clone https://github.com/minatoAI/youtube-clip-subtitles.git $skill
 
 ## 本地试跑
 
-在有音轨且至少两秒长的横屏 input.mp4 所在目录执行。沿用上面的 $skill 变量。首次调用会在当前目录的 .video-tools 下准备 Python 3.12 环境，按需安装依赖。优先使用 VIDEO_FFMPEG 或 PATH 中的 FFmpeg，烧录需要 ass 滤镜和可用的中英文字体。
+在有音轨且至少两秒长的横屏 input.mp4 所在目录执行。沿用上面的 $skill 变量。首次调用会在当前目录的 .video-tools 下准备 Python 3.12 环境，按需安装依赖。优先使用 VIDEO_FFMPEG 或 PATH 中的 FFmpeg，烧录需要 ass 滤镜和覆盖中文和原声文字的字体。
 
 ~~~powershell
 $v = Join-Path $skill 'scripts/video.ps1'
